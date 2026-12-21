@@ -59,7 +59,7 @@ footer{padding-block:40px 48px;color:var(--soft);font-size:14px;display:flex;fle
   </div>
 </header>
 <main>
-  <p class="hint"><i class="dot"></i><span id="hintText"><b>Move your mouse over anyone</b> in the photo to see who they are.</span><span id="visits" hidden></span></p>
+  <p class="hint"><i class="dot"></i><span id="hintText"><b>Move your mouse over anyone</b> in the photo to see who they are.</span><span id="visits">Visits: &hellip;</span></p>
   <div class="photo" id="photo">
     <img id="bw" src="bw.jpg" width="2016" height="1314" alt="Black-and-white group photo of about forty family members, the front row seated on folding chairs">
     <img id="c" src="color.jpg" width="2016" height="1314" alt="" aria-hidden="true">
@@ -88,7 +88,7 @@ const P=[
  ["15","Kathleen Ulman",945,450],["16","Anita Halpern",935,598],["17","Stuart Ullman",1005,422],
  ["19","Paul Halpern",1035,580],["20","Sylvia Halpern",1240,590],["21","Ed Schutzman",1097,380],
  ["22","Ann Goldstein",1190,440],["23","Gert Schutzman",1400,590],["25","Edgar Levin",1215,375],
- ["26","Adele Schutzman",1300,450],["27","Elizabeth Saxe",1420,430],["27","Bob Saxe",1445,368],
+ ["26","Adele Schutzman",1300,450],["27","Elizabeth Saxe",1420,430],["29","Bob Saxe",1445,368],
  ["28","Tillie Goldstein",1560,560],["30","Dodo Sax",1520,430],["31","George Sax",1630,360],
  ["31","Charlotte Schrieberg",1630,440],["32","Belle Sax",1710,400],["33","Al Gross",1805,360],
  ["34","Estella Harrison",1895,430],["36","Fred Schutzman",1360,390],["37","Joan Poser",580,450],
@@ -140,7 +140,7 @@ if(matchMedia('(hover:none)').matches)$('hintText').innerHTML='<b>Tap anyone</b>
 
 <script>
 /* ===== Visit counter settings =====
-   SHOW_VISIT_COUNT: true shows the total in the footer, false hides it.
+   SHOW_VISIT_COUNT: true shows the total above the photo, false hides it.
    Visits are counted either way. */
 const SHOW_VISIT_COUNT = true;
 const GOATCOUNTER = 'https://gargross.goatcounter.com';
@@ -150,14 +150,13 @@ const GOATCOUNTER = 'https://gargross.goatcounter.com';
     fetch(`${GOATCOUNTER}/counter/${encodeURIComponent(location.pathname.replace(/\/$/, '') || '/')}.json`)
       .then(r => r.ok ? r.json() : null)
       .then(d => {
-        if (!d || !d.count) return;
+        if (!d || !d.count) { el.textContent = 'No visits counted yet'; return; }
         el.innerHTML = '';
         const b = document.createElement('b');
         b.textContent = d.count;
         el.append(b, d.count === '1' ? ' visit' : ' visits');
-        el.hidden = false;
       })
-      .catch(() => {});
+      .catch(() => { el.textContent = 'Visit count blocked by this browser'; });
   }
 }
 </script>
