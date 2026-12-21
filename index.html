@@ -157,6 +157,8 @@ const GOATCOUNTER = 'https://gargross.goatcounter.com';
         el.append(b, d.count === '1' ? ' visit' : ' visits');
       })
       .catch(() => { el.textContent = 'Visit count blocked by this browser'; });
+  } else {
+    document.getElementById('visits').hidden = true;
   }
 }
 </script>
