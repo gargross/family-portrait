@@ -146,7 +146,7 @@ const GOATCOUNTER = 'https://gargross.goatcounter.com';
 {
   if (SHOW_VISIT_COUNT) {
     const el = document.getElementById('visits');
-    fetch(`${GOATCOUNTER}/counter/${encodeURIComponent(location.pathname)}.json`)
+    fetch(`${GOATCOUNTER}/counter/${encodeURIComponent(location.pathname.replace(/\/$/, '') || '/')}.json`)
       .then(r => r.ok ? r.json() : null)
       .then(d => {
         if (!d || !d.count) return;
